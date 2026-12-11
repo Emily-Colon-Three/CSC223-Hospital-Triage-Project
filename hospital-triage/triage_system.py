@@ -31,8 +31,22 @@ class TriageSystem:
             return None
         return heappop(self.__queue) # Removes and returns the topmost patient by priority
 
-    def size(self):
+    # Returns the first entry in the queue if it is not empty. If there are no entries,
+    # None will be returned.
+    def peek_next(self):
+        if self.is_empty():
+            return None
+        return self.__queue[0]
+
+    # Returns the number of entries currently in the queue, in integer form.
+    def size(self) -> int:
         return len(self.__queue)
 
+    # Returns a boolean, 1 if the queue has no entries in it, 0 if there are any present.
     def is_empty(self):
         return len(self.__queue) == 0
+
+    # Clears out the priority queue, deleting all entries inside. arrival count remains
+    # unchanged, so that it represents the total amount of patients which have arrived.
+    def clear(self):
+        self.__queue.clear()
