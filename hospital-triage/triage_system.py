@@ -12,16 +12,17 @@ class TriageSystem:
 
     # Adds a patient to the heap using heappush, taking the arguments of name and severity
     # To create a new patient. Input is validated, ensuring patient name and severity are
-    # valid.
+    # valid. Increments arrival count.
     def add_patient(self, name, severity: int):
         if name is None:
             raise ValueError("Patient must have a name.")
-        if name is not str:
+        if name is not type == str:
             raise ValueError("Patient name must be a string.")
         if severity < 1 or severity > 5:
             raise ValueError("Patient severity must be between 1 and 5.")
 
         heappush(self.__queue, (-severity, self.__arrivals, name))
+        self.__arrivals += 1 # Makes sure
         return
 
     # Gets the next patient from the queue, taking their entry off of it and returning.
