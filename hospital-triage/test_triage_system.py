@@ -77,3 +77,25 @@ class InvalidEntryInputTest(unittest.TestCase):
             self.pq.add_patient(1, 0)
 
         self.assertEqual(0, self.pq.size())
+
+# Tests that a queue formerly holding patients will be considered empty after having all
+# patients removed, then tries the tests after calling self.pq.clear() instead.
+class EntryRemovalTest(unittest.TestCase):
+    def setUp(self):
+        self.pq = TriageSystem()
+        self.pq.add_patient("Adriel", 1)
+        self.pq.add_patient("Richard", 3)
+        self.pq.add_patient("Lenny", 4)
+
+    def test_manual_removal(self):
+        # Emptying out queue with 3 removals
+        self.pq.process_next()
+        self.pq.process_next()
+        self.pq.process_next()
+        self.assertEqual(0, self.pq.size())
+        self.assertEqual(True, self.pq.is_empty())
+
+    def test_clear(self):
+        self.pq.clear()
+        self.assertEqual(0, self.pq.size())
+        self.assertEqual(True, self.pq.is_empty())
